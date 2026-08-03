@@ -7,7 +7,7 @@ export function Hero() {
         Hi, I&apos;m <span className="text-blue-600 dark:text-blue-400">{site.name}</span>
       </h1>
       <p className="mt-3 text-sm font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
-        {site.role} · {site.location}
+        {site.role}
       </p>
       <p className="mt-4 max-w-2xl text-lg text-black/70 dark:text-white/70">{site.tagline}</p>
 

@@ -64,6 +64,7 @@ export const projects: Project[] = [
       "This site: Next.js App Router, TypeScript, and Tailwind CSS, with dark mode, client-side project filtering, and scroll-reveal animations.",
     categories: ["Frontend"],
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    repoUrl: "https://github.com/nalqaraw/portfolio-site",
   },
 ];
 

@@ -12,7 +12,7 @@ export const education: EducationEntry[] = [
   },
   {
     degree: "Bachelor of Engineering Science in Software Engineering",
-    org: "Western University, London, ON",
+    org: "Western University",
     period: "2023",
     note: "Graduated with Distinction",
   },
