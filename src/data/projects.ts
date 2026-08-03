@@ -26,7 +26,7 @@ export const projects: Project[] = [
     ],
     categories: ["Testing & QA", "Backend"],
     tags: ["Java", "Maven", "Selenium", "Cucumber", "REST Assured", "JUnit 5"],
-    // TODO: add repoUrl once td-qe-portfolio is pushed to GitHub
+    repoUrl: "https://github.com/nalqaraw/java-test-automation-framework",
   },
   {
     slug: "dbms-web-interface",
