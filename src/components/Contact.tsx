@@ -72,7 +72,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className="text-blue-600 hover:underline dark:text-blue-400"
             >
-              {site.links.github.replace("https://", "")}
+              {site.links.github.replace(/^https:\/\/(www\.)?/, "")}
             </a>
           </li>
           <li>
@@ -83,7 +83,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className="text-blue-600 hover:underline dark:text-blue-400"
             >
-              {site.links.linkedin.replace("https://", "")}
+              {site.links.linkedin.replace(/^https:\/\/(www\.)?/, "")}
             </a>
           </li>
         </ul>
