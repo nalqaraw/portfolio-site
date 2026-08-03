@@ -4,12 +4,6 @@ import { useMemo, useState } from "react";
 import { allCategories, projects } from "@/data/projects";
 import { Reveal } from "./Reveal";
 
-const statusLabel: Record<string, string> = {
-  done: "Complete",
-  "in-progress": "In progress",
-  planned: "Planned",
-};
-
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
@@ -19,7 +13,10 @@ export function Projects() {
   }, [activeCategory]);
 
   return (
-    <section id="projects" className="mx-auto max-w-4xl border-t border-black/10 px-6 py-14 dark:border-white/10">
+    <section
+      id="projects"
+      className="mx-auto max-w-4xl border-t border-black/10 px-6 py-14 dark:border-white/10"
+    >
       <Reveal>
         <h2 className="mb-6 text-2xl font-bold">Projects</h2>
 
@@ -46,13 +43,23 @@ export function Projects() {
               key={project.slug}
               className="flex flex-col gap-3 rounded-xl border border-black/10 p-5 shadow-sm dark:border-white/10"
             >
-              <div className="flex items-start justify-between gap-2">
+              <div>
                 <h3 className="font-semibold">{project.title}</h3>
-                <span className="shrink-0 rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-medium text-black/60 dark:bg-white/10 dark:text-white/60">
-                  {statusLabel[project.status]}
-                </span>
+                <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-black/45 dark:text-white/45">
+                  {project.context} · {project.year}
+                </p>
               </div>
+
               <p className="text-sm text-black/70 dark:text-white/70">{project.description}</p>
+
+              {project.highlights && (
+                <ul className="list-disc space-y-1.5 pl-4 text-sm text-black/60 dark:text-white/60">
+                  {project.highlights.map((highlight, i) => (
+                    <li key={i}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <span
@@ -63,6 +70,7 @@ export function Projects() {
                   </span>
                 ))}
               </div>
+
               {(project.repoUrl || project.liveUrl) && (
                 <div className="mt-auto flex gap-4 pt-1 text-sm font-medium">
                   {project.repoUrl && (

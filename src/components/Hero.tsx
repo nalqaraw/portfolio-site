@@ -6,7 +6,10 @@ export function Hero() {
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
         Hi, I&apos;m <span className="text-blue-600 dark:text-blue-400">{site.name}</span>
       </h1>
-      <p className="mt-4 max-w-xl text-lg text-black/70 dark:text-white/70">{site.tagline}</p>
+      <p className="mt-3 text-sm font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
+        {site.role} · {site.location}
+      </p>
+      <p className="mt-4 max-w-2xl text-lg text-black/70 dark:text-white/70">{site.tagline}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a

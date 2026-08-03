@@ -9,6 +9,7 @@ const navItems = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -22,7 +23,7 @@ export function Header() {
           {site.name}
         </a>
 
-        <ul className="hidden gap-6 text-sm font-medium text-black/70 sm:flex dark:text-white/70">
+        <ul className="hidden gap-5 text-sm font-medium text-black/70 md:flex dark:text-white/70">
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="hover:text-black dark:hover:text-white">
@@ -39,7 +40,7 @@ export function Header() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md border border-black/10 sm:hidden dark:border-white/15"
+          className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md border border-black/10 md:hidden dark:border-white/15"
         >
           <span className="block h-0.5 w-4 bg-current" />
           <span className="block h-0.5 w-4 bg-current" />
@@ -48,7 +49,7 @@ export function Header() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-4 border-t border-black/10 px-6 py-4 text-sm font-medium sm:hidden dark:border-white/10">
+        <ul className="flex flex-col gap-4 border-t border-black/10 px-6 py-4 text-sm font-medium md:hidden dark:border-white/10">
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} onClick={() => setOpen(false)}>
