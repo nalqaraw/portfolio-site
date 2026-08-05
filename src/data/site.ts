@@ -2,9 +2,9 @@ export const site = {
   name: "Nadin Alqarawi",
   role: "Full-Stack Software Engineer",
   tagline:
-    "Full-stack engineer building across React, TypeScript, and cloud platforms — with a test-driven approach in Java and five years inside a highly regulated banking environment.",
+    "React and TypeScript on the front end, Java and Spring Boot on the back end — building REST APIs, event-driven services, and relational data models, with five years inside a highly regulated banking environment.",
   about:
-    "I'm a software engineer with a Bachelor of Engineering Science from Western University and a Master of Engineering in progress focused on AI/ML. I work full-stack across React, TypeScript, and cloud platforms, and bring a rigorous, test-driven approach in Java. Five years at TD Canada Trust supporting customer-data, risk, and regulatory-compliance systems taught me what it takes to work on software where correctness actually matters — alongside a strong foundation in database design, SQL, and SDLC/STLC practices.",
+    "I'm a full-stack software engineer with a Bachelor of Engineering Science from Western University and a Master of Engineering in progress. I'm comfortable across React and TypeScript on the front end and Java and Spring Boot on the back end, building REST APIs, event-driven services, and relational data models with a rigorous, test-driven approach. Five years at TD Canada Trust supporting customer-data, risk, and regulatory-compliance systems taught me what it takes to work on software where correctness actually matters — backed by strong SQL and SDLC/STLC fundamentals.",
   email: "nadinalqarawi101@gmail.com",
   links: {
     github: "https://github.com/nalqaraw",

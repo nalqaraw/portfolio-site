@@ -7,7 +7,7 @@ export type EducationEntry = {
 
 export const education: EducationEntry[] = [
   {
-    degree: "Master of Engineering, AI/ML Engineering",
+    degree: "Master of Engineering",
     period: "In Progress",
   },
   {
