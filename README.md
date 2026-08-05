@@ -3,7 +3,7 @@
 Personal portfolio and resume site for software engineering job applications. Built with
 Next.js (App Router), TypeScript, and Tailwind CSS.
 
-**Live:** https://portfolio-site-nalqaraws-projects.vercel.app
+**Live:** https://nadin-alqarawi.vercel.app
 
 ## Features
 
