@@ -13,6 +13,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "spend-pipeline",
+    title: "Spend Pipeline (Budgeting App)",
+    context: "Personal Project",
+    year: "In Progress",
+    description:
+      "An event-driven spending pipeline that ingests bank-exported CSV transactions and streams each record through Kafka for automatic categorization, duplicate detection, and subscription-creep alerts.",
+    highlights: [
+      "Spring Boot back end with REST APIs and a relational data model, plus scheduled batch rollups that generate periodic spending summaries for a dashboard of where money actually went.",
+      "Services instrumented with observability and metrics, and structured for Azure deployment, applying banking-domain data-handling practices throughout.",
+    ],
+    categories: ["Backend", "Databases"],
+    tags: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "REST APIs", "Azure"],
+    repoUrl: "https://github.com/nalqaraw/spend-pipeline",
+  },
+  {
     slug: "java-test-automation-framework",
     title: "Java Test-Automation Framework",
     context: "Personal Project",
