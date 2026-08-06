@@ -13,23 +13,21 @@ export function Projects() {
   }, [activeCategory]);
 
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-4xl border-t border-black/10 px-6 py-14 dark:border-white/10"
-    >
+    <section id="projects" className="mx-auto max-w-4xl border-t border-line px-6 py-14">
       <Reveal>
         <h2 className="mb-6 text-2xl font-bold">Projects</h2>
 
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
           {["All", ...allCategories].map((category) => (
             <button
               key={category}
               type="button"
+              aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 activeCategory === category
-                  ? "bg-blue-600 text-white"
-                  : "border border-black/10 text-black/70 hover:border-black/30 dark:border-white/15 dark:text-white/70 dark:hover:border-white/30"
+                  ? "bg-accent-solid text-accent-fg"
+                  : "border border-line text-muted hover:border-muted hover:text-foreground"
               }`}
             >
               {category}
@@ -41,19 +39,19 @@ export function Projects() {
           {filtered.map((project) => (
             <article
               key={project.slug}
-              className="flex flex-col gap-3 rounded-xl border border-black/10 p-5 shadow-sm dark:border-white/10"
+              className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 shadow-sm"
             >
               <div>
                 <h3 className="font-semibold">{project.title}</h3>
-                <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-black/45 dark:text-white/45">
+                <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-muted">
                   {project.context} · {project.year}
                 </p>
               </div>
 
-              <p className="text-sm text-black/70 dark:text-white/70">{project.description}</p>
+              <p className="text-sm text-muted">{project.description}</p>
 
               {project.highlights && (
-                <ul className="list-disc space-y-1.5 pl-4 text-sm text-black/60 dark:text-white/60">
+                <ul className="list-disc space-y-1.5 pl-4 text-sm text-muted">
                   {project.highlights.map((highlight, i) => (
                     <li key={i}>{highlight}</li>
                   ))}
@@ -64,7 +62,7 @@ export function Projects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-blue-600/10 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-400/10 dark:text-blue-300"
+                    className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-soft-fg"
                   >
                     {tag}
                   </span>
@@ -78,9 +76,10 @@ export function Projects() {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline dark:text-blue-400"
+                      className="text-accent hover:underline"
                     >
                       View code
+                      <span className="sr-only"> for {project.title} (opens in a new tab)</span>
                     </a>
                   )}
                   {project.liveUrl && (
@@ -88,9 +87,10 @@ export function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline dark:text-blue-400"
+                      className="text-accent hover:underline"
                     >
                       Live demo
+                      <span className="sr-only"> of {project.title} (opens in a new tab)</span>
                     </a>
                   )}
                 </div>
@@ -99,9 +99,7 @@ export function Projects() {
           ))}
 
           {filtered.length === 0 && (
-            <p className="text-sm text-black/50 dark:text-white/50">
-              No projects in this category yet.
-            </p>
+            <p className="text-sm text-muted">No projects in this category yet.</p>
           )}
         </div>
       </Reveal>

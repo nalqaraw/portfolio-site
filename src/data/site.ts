@@ -1,6 +1,7 @@
 export const site = {
   name: "Nadin Alqarawi",
   role: "Full-Stack Software Engineer",
+  roles: ["Full-Stack Software Engineer", "Web Developer"],
   tagline:
     "React and TypeScript on the front end, Java and Spring Boot on the back end — building REST APIs, event-driven services, and relational data models, with five years inside a highly regulated banking environment.",
   about:
@@ -11,4 +12,5 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/nadin-alqarawi",
   },
   resumeUrl: "/Nadin_Alqarawi_Resume.pdf",
+  url: "https://nadin-alqarawi.vercel.app",
 };

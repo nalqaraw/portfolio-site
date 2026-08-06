@@ -17,16 +17,16 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-black/10 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-black/60">
-      <nav className="mx-auto flex max-w-4xl items-center gap-6 px-6 py-4">
+    <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-4xl items-center gap-5 px-6 py-4">
         <a href="#top" className="mr-auto text-lg font-bold">
           {site.name}
         </a>
 
-        <ul className="hidden gap-5 text-sm font-medium text-black/70 md:flex dark:text-white/70">
+        <ul className="hidden gap-5 text-sm font-medium text-muted md:flex">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="hover:text-black dark:hover:text-white">
+              <a href={item.href} className="transition-colors hover:text-foreground">
                 {item.label}
               </a>
             </li>
@@ -40,7 +40,7 @@ export function Header() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md border border-black/10 md:hidden dark:border-white/15"
+          className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md border border-line md:hidden"
         >
           <span className="block h-0.5 w-4 bg-current" />
           <span className="block h-0.5 w-4 bg-current" />
@@ -49,7 +49,7 @@ export function Header() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-4 border-t border-black/10 px-6 py-4 text-sm font-medium md:hidden dark:border-white/10">
+        <ul className="flex flex-col gap-4 border-t border-line px-6 py-4 text-sm font-medium md:hidden">
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} onClick={() => setOpen(false)}>

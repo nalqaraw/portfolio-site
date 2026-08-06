@@ -13,10 +13,10 @@ export function Contact() {
   )}&body=${encodeURIComponent(message)}`;
 
   return (
-    <section id="contact" className="mx-auto max-w-4xl border-t border-black/10 px-6 py-14 dark:border-white/10">
+    <section id="contact" className="mx-auto max-w-4xl border-t border-line px-6 py-14">
       <Reveal>
         <h2 className="mb-2 text-2xl font-bold">Contact</h2>
-        <p className="mb-6 text-black/70 dark:text-white/70">
+        <p className="mb-6 text-muted">
           Fill this in and it opens your email client with the message ready to send &mdash; no
           data is collected here.
         </p>
@@ -34,7 +34,7 @@ export function Contact() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="rounded-lg border border-black/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-white/20"
+              className="rounded-lg border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent"
               placeholder="Your name"
             />
           </label>
@@ -45,13 +45,13 @@ export function Contact() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={4}
-              className="rounded-lg border border-black/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-white/20"
+              className="rounded-lg border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-accent"
               placeholder="Say hello..."
             />
           </label>
           <button
             type="submit"
-            className="w-fit rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="w-fit rounded-full bg-accent-solid px-5 py-2.5 text-sm font-semibold text-accent-fg transition hover:opacity-90"
           >
             Send
           </button>
@@ -60,7 +60,7 @@ export function Contact() {
         <ul className="mt-8 flex flex-col gap-2 text-sm">
           <li>
             Email:{" "}
-            <a href={`mailto:${site.email}`} className="text-blue-600 hover:underline dark:text-blue-400">
+            <a href={`mailto:${site.email}`} className="text-accent hover:underline">
               {site.email}
             </a>
           </li>
@@ -70,7 +70,7 @@ export function Contact() {
               href={site.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline dark:text-blue-400"
+              className="text-accent hover:underline"
             >
               {site.links.github.replace(/^https:\/\/(www\.)?/, "")}
             </a>
@@ -81,7 +81,7 @@ export function Contact() {
               href={site.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline dark:text-blue-400"
+              className="text-accent hover:underline"
             >
               {site.links.linkedin.replace(/^https:\/\/(www\.)?/, "")}
             </a>

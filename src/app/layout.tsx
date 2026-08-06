@@ -15,9 +15,58 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = `${site.name} — ${site.roles.join(" & ")}`;
+
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.role}`,
+  metadataBase: new URL(site.url),
+  title,
   description: site.tagline,
+  keywords: [
+    site.name,
+    "Full-Stack Software Engineer",
+    "Web Developer",
+    "Java",
+    "Spring Boot",
+    "React",
+    "TypeScript",
+    "Kafka",
+    "Portfolio",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: `${site.name} — Portfolio`,
+    title,
+    description: site.tagline,
+    locale: "en_CA",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.tagline,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+// Structured data so search engines can render a rich result for her name.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: site.roles,
+  sameAs: [site.links.github, site.links.linkedin],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Western University",
+  },
 };
 
 export default function RootLayout({
@@ -32,7 +81,15 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          // Static, self-authored object — no user input is interpolated here.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <Providers>
+          <a href="#top" className="skip-link">
+            Skip to content
+          </a>
           {children}
           <Footer />
         </Providers>
