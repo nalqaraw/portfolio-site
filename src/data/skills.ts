@@ -18,44 +18,20 @@ export const skillGroups: SkillGroup[] = [
       "Express",
       "GraphQL",
       "REST APIs",
-      "Kafka (event streaming)",
-      "Scheduled batch jobs",
+      "Kafka",
     ],
   },
   {
     name: "Databases",
-    skills: [
-      "MySQL",
-      "Schema design (3NF/BCNF)",
-      "Stored procedures",
-      "Triggers",
-      "Transactions",
-      "Views",
-    ],
+    skills: ["MySQL", "PostgreSQL", "Stored procedures", "Triggers", "Transactions", "Views"],
   },
   {
     name: "Testing & QA",
-    skills: [
-      "Selenium (Page Object Model)",
-      "Cucumber / BDD",
-      "REST Assured",
-      "JUnit 5",
-      "SDLC / STLC",
-      "Root-cause analysis",
-    ],
+    skills: ["Selenium (Page Object Model)", "Cucumber / BDD", "REST Assured", "JUnit 5"],
   },
   {
     name: "Cloud & Tools",
-    skills: [
-      "AWS",
-      "Azure",
-      "Google Cloud Platform",
-      "Observability / monitoring",
-      "Git",
-      "Maven",
-      "Jira",
-      "Bash",
-    ],
+    skills: ["AWS", "Azure", "Google Cloud Platform", "Git", "Maven", "Jira", "Bash"],
   },
 ];
 

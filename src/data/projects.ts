@@ -15,12 +15,12 @@ export const projects: Project[] = [
   {
     slug: "spend-pipeline",
     title: "Spend Pipeline (Budgeting App)",
-    context: "Personal Project",
+    context: "Freelance",
     year: "In Progress",
     description:
       "An event-driven spending pipeline that ingests bank-exported CSV transactions and streams each record through Kafka for automatic categorization, duplicate detection, and subscription-creep alerts.",
     highlights: [
-      "Spring Boot back end with REST APIs and a relational data model, plus scheduled batch rollups that generate periodic spending summaries for a dashboard of where money actually went.",
+      "Spring Boot back end with REST APIs and a relational data model, plus scheduled batch rollups that generate periodic spending summaries for a personal finance dashboard.",
       "Services instrumented with observability and metrics, and structured for Azure deployment, applying banking-domain data-handling practices throughout.",
     ],
     categories: ["Backend", "Databases"],

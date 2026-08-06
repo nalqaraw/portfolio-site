@@ -3,9 +3,9 @@ export const site = {
   role: "Full-Stack Software Engineer",
   roles: ["Full-Stack Software Engineer", "Web Developer"],
   tagline:
-    "React and TypeScript on the front end, Java and Spring Boot on the back end — building REST APIs, event-driven services, and relational data models, with five years inside a highly regulated banking environment.",
+    "React and TypeScript on the front end, Java and Spring Boot on the back end — building REST APIs, event-driven services, and relational data models.",
   about:
-    "I'm a full-stack software engineer with a Bachelor of Engineering Science from Western University and a Master of Engineering in progress. I'm comfortable across React and TypeScript on the front end and Java and Spring Boot on the back end, building REST APIs, event-driven services, and relational data models with a rigorous, test-driven approach. Five years at TD Canada Trust supporting customer-data, risk, and regulatory-compliance systems taught me what it takes to work on software where correctness actually matters — backed by strong SQL and SDLC/STLC fundamentals.",
+    "I'm a full-stack software engineer with a Bachelor of Engineering Science from Western University and a Master of Engineering in progress. I work across React and TypeScript on the front end and Java and Spring Boot on the back end, building REST APIs, event-driven services, and relational data models with a test-driven approach. Five years at TD Canada Trust, supporting customer-data, risk, and regulatory-compliance systems, gave me a solid grounding in SQL and SDLC/STLC practices, and in handling sensitive data carefully.",
   email: "nadinalqarawi101@gmail.com",
   links: {
     github: "https://github.com/nalqaraw",
