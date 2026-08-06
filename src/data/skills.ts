@@ -58,3 +58,25 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
+
+/** Headline technologies, used by the scrolling marquee under the hero. */
+export const marqueeSkills = [
+  "Java",
+  "Spring Boot",
+  "Kafka",
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "MySQL",
+  "REST APIs",
+  "GraphQL",
+  "AWS",
+  "Azure",
+  "Maven",
+  "Git",
+  "JUnit 5",
+  "Selenium",
+  "Python",
+];

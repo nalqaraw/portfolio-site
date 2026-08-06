@@ -36,10 +36,11 @@ export function Projects() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          {filtered.map((project) => (
+          {filtered.map((project, i) => (
             <article
               key={project.slug}
-              className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 shadow-sm"
+              className="stagger-item card-hover flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 shadow-sm"
+              style={{ "--i": i } as React.CSSProperties}
             >
               <div>
                 <h3 className="font-semibold">{project.title}</h3>

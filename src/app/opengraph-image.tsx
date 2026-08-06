@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#1c1917",
-          color: "#e7e5e4",
+          background: "#211c1a",
+          color: "#f0e7e1",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,8 +27,8 @@ export default function OpengraphImage() {
             width: 72,
             height: 72,
             borderRadius: 18,
-            background: "#b45309",
-            color: "#fffbeb",
+            background: "#a85e4a",
+            color: "#fdfbf7",
             fontSize: 34,
             fontWeight: 700,
             alignItems: "center",
@@ -39,10 +39,10 @@ export default function OpengraphImage() {
           NA
         </div>
         <div style={{ fontSize: 68, fontWeight: 700, letterSpacing: "-0.02em" }}>{site.name}</div>
-        <div style={{ fontSize: 32, color: "#fbbf24", marginTop: 16 }}>
+        <div style={{ fontSize: 32, color: "#eeb9a4", marginTop: 16 }}>
           {site.roles.join("  ·  ")}
         </div>
-        <div style={{ fontSize: 24, color: "#a8a29e", marginTop: 28, maxWidth: 900 }}>
+        <div style={{ fontSize: 24, color: "#b0a099", marginTop: 28, maxWidth: 900 }}>
           Java &amp; Spring Boot · React &amp; TypeScript · Kafka · REST APIs
         </div>
       </div>

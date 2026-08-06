@@ -2,35 +2,40 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Warm editorial palette: stone neutrals with an amber accent.
-   Accent values are chosen to clear WCAG AA contrast against their
-   backgrounds — amber-700 on light, amber-400 on dark. */
+/* Cream off-white with a rose gold accent.
+   The accent is deepened on light backgrounds and lightened on dark ones so
+   text and buttons clear WCAG AA — a literal rose gold (#b76e79) only reaches
+   3.7:1 on cream, which fails for body-sized text. */
 :root {
-  --background: #fafaf9;
+  --background: #fdfbf7;
   --surface: #ffffff;
-  --foreground: #1c1917;
-  --muted: #57534e;
-  --line: #e7e5e4;
+  --foreground: #2b2422;
+  --muted: #6b5d57;
+  --line: #ece2da;
 
-  --accent: #b45309;
-  --accent-solid: #b45309;
+  --accent: #a85e4a;
+  --accent-solid: #a85e4a;
   --accent-fg: #ffffff;
-  --accent-soft: rgba(180, 83, 9, 0.1);
-  --accent-soft-fg: #92400e;
+  --accent-soft: rgba(168, 94, 74, 0.1);
+  --accent-soft-fg: #8f4d3c;
+  /* Metallic sheen for display text. Every stop stays above 3:1 on cream,
+     which is the AA threshold for large text. */
+  --accent-gradient: linear-gradient(100deg, #9c5238, #b87355 45%, #a85e4a);
 }
 
 .dark {
-  --background: #1c1917;
-  --surface: #292524;
-  --foreground: #e7e5e4;
-  --muted: #a8a29e;
-  --line: #44403c;
+  --background: #211c1a;
+  --surface: #2c2523;
+  --foreground: #f0e7e1;
+  --muted: #b0a099;
+  --line: #453b37;
 
-  --accent: #fbbf24;
-  --accent-solid: #f59e0b;
-  --accent-fg: #1c1917;
-  --accent-soft: rgba(251, 191, 36, 0.12);
-  --accent-soft-fg: #fcd34d;
+  --accent: #eeb9a4;
+  --accent-solid: #e8b4a0;
+  --accent-fg: #211c1a;
+  --accent-soft: rgba(238, 185, 164, 0.12);
+  --accent-soft-fg: #f0c4b2;
+  --accent-gradient: linear-gradient(100deg, #dda58e, #f0c4b2 45%, #eeb9a4);
 }
 
 @theme inline {
@@ -100,13 +105,92 @@ html {
   animation: reveal 0.6s ease-out forwards;
 }
 
+/* Children that fade in one after another once their parent reveals.
+   Each item sets its own --i to offset the delay. */
+.stagger-item {
+  opacity: 0;
+}
+
+.reveal.is-visible .stagger-item {
+  animation: reveal 0.5s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Continuously scrolling technology strip. The track holds two identical
+   copies, so translating by -50% lands exactly on the seam. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Fade the strip out at both edges instead of cutting it off hard. */
+.marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Rose gold metallic text. Falls back to the flat accent colour if a browser
+   doesn't support clipping a background to the text. */
+.metal-text {
+  color: var(--accent);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .metal-text {
+    background-image: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.card-hover {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .stagger-item {
     opacity: 1;
     animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }

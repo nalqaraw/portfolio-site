@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <section id="top" className="mx-auto max-w-4xl px-6 pt-20 pb-16">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-        Hi, I&apos;m <span className="text-accent">{site.name}</span>
+        Hi, I&apos;m <span className="metal-text">{site.name}</span>
       </h1>
       <p className="mt-3 text-sm font-medium uppercase tracking-wide text-muted">
         {site.roles.join(" · ")}

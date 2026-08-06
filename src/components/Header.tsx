@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { site } from "@/data/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
@@ -15,6 +16,8 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const sectionIds = useMemo(() => navItems.map((item) => item.href.slice(1)), []);
+  const active = useActiveSection(sectionIds);
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur-md">
@@ -24,13 +27,28 @@ export function Header() {
         </a>
 
         <ul className="hidden gap-5 text-sm font-medium text-muted md:flex">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="transition-colors hover:text-foreground">
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const isActive = active === item.href.slice(1);
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative transition-colors hover:text-foreground ${
+                    isActive ? "text-foreground" : ""
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-accent transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <ThemeToggle />
